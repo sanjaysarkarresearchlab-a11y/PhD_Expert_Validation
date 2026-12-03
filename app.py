@@ -253,7 +253,9 @@ with tab_dashboard:
             st.caption("Dashboard values update from stored responses. S-CVI/Ave and S-CVI/UA are calculated across items with at least one relevance rating.")
             view = results.copy()
             for col in ["I-CVI","CVR","Aiken's V","Modified Kappa (K*)"]:
-                view[col] = view[col].round(3)
+                view[col] = pd.to_numeric(
+    view[col], errors="coerce"
+).round(3)
             st.dataframe(view[["item_id","construct","dimension","I-CVI","CVR","Aiken's V","Modified Kappa (K*)","Mean clarity (1-4)"]], use_container_width=True)
             chart = results.dropna(subset=["I-CVI"])
             if not chart.empty:
